@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Silent Lantern — Moonlit Conservatory Stealth</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="hud">
+    <div class="hud-left">
+      <div class="brand"><span class="brand-dot"></span>SILENT LANTERN</div>
+      <select id="levelSelect" class="level-select" aria-label="Select Level">
+        <option value="0">1. Glass Vestibule</option>
+        <option value="1">2. Whispering Gallery</option>
+        <option value="2">3. Clockwork Atrium</option>
+        <option value="3">4. The Grand Vault</option>
+      </select>
+    </div>
+    <div class="hud-center">
+      <div id="statusPill" class="pill status-hidden">HIDDEN</div>
+      <div class="pill">Relics: <span id="relicCount">0/1</span></div>
+      <div class="pill">Time: <span id="timerText">00:00</span></div>
+    </div>
+    <div class="hud-right">
+      <button id="muteBtn" class="btn-icon" title="Toggle Sound">Sound: ON</button>
+      <button id="padBtn" class="btn-icon" title="Toggle On-Screen D-Pad">Pad</button>
+      <button id="helpBtn" class="btn-icon" title="How to Play">Guide</button>
+      <button id="restartBtn" class="btn-icon" title="Restart Level (R)">Restart</button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <canvas id="gameCanvas" width="1000" height="600"></canvas>
+    <div id="toast" class="toast"></div>
+
+    <div id="touchPad" class="touch-pad" aria-label="Directional Pad">
+      <div></div><button class="dpad-btn" data-dir="up">▲</button><div></div>
+      <button class="dpad-btn" data-dir="left">◀</button><button class="dpad-btn" data-dir="crouch">●</button><button class="dpad-btn" data-dir="right">▶</button>
+      <div></div><button class="dpad-btn" data-dir="down">▼</button><div></div>
+    </div>
+
+    <div id="titleOverlay" class="overlay">
+      <div class="card">
+        <div class="card-tag">Original Offline Stealth Heist</div>
+        <h1>SILENT <span>LANTERN</span></h1>
+        <p class="lead">Slip through the moonlit botanical conservatory, steal the illuminated relics, and reach the exit archway unseen. Guards learn from sound, investigate snuffed lamps, and can be evaded even after spotting you.</p>
+        <div class="grid-tips">
+          <div class="tip-box">
+            <strong>Move &amp; Shadow-Slip</strong>
+            <span>WASD / Arrows to move. Hold Shift to sprint (noisy). Toggle C / Space to crouch silently inside emerald fern alcoves.</span>
+          </div>
+          <div class="tip-box">
+            <strong>Lure, Snuff &amp; Escape</strong>
+            <span>Click or Q to toss a Brass Chime lure. Press E near lanterns or switches. Press F to drop a Smoke Vial and break chase!</span>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button id="startBtn" class="btn-primary">Enter Conservatory</button>
+          <button id="closeTitleBtn" class="btn-secondary">Resume</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="resultOverlay" class="overlay hidden">
+      <div class="card">
+        <div id="resultRank" class="rank-badge">S</div>
+        <div id="resultTag" class="card-tag">Heist Complete</div>
+        <h1 id="resultTitle">Shadow <span>Ghost</span></h1>
+        <p id="resultDesc" class="lead">You vanished into the night without a trace.</p>
+        <div class="stats-grid">
+          <div class="stat-cell"><div id="statTime" class="val">00:00</div><div class="lbl">Time</div></div>
+          <div class="stat-cell"><div id="statAlerts" class="val">0</div><div class="lbl">Alerts</div></div>
+          <div class="stat-cell"><div id="statSnuffed" class="val">0</div><div class="lbl">Lamps Snuffed</div></div>
+        </div>
+        <div class="btn-row">
+          <button id="nextLevelBtn" class="btn-primary">Next Floor</button>
+          <button id="retryLevelBtn" class="btn-secondary">Replay Floor</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="controls-bar">
+    <div class="abilities">
+      <button id="crouchBtn" class="ability-btn"><span class="kbd">C</span> Crouch</button>
+      <button id="chimeBtn" class="ability-btn"><span class="kbd">Q</span> Chime (<span id="chimeCount">3</span>)</button>
+      <button id="smokeBtn" class="ability-btn"><span class="kbd">F</span> Smoke (<span id="smokeCount">2</span>)</button>
+      <button id="interactBtn" class="ability-btn"><span class="kbd">E</span> Snuff / Switch</button>
+    </div>
+    <div class="hint-text" id="objectiveHint">Collect the glowing Relic, then slip through the Moonlit Exit Gate.</div>
+  </footer>
+</div>
+
+<script src="./js/levels.js"></script>
+<script src="./js/audio.js"></script>
+<script src="./js/geometry.js"></script>
+<script src="./js/ai.js"></script>
+<script src="./js/renderer.js"></script>
+<script src="./js/main.js"></script>
+</body>
+</html>
